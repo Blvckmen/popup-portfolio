@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<!-- Pop-up Book portfolio template. Copyright (c) 2026 Daniel Obeng, danielobeng.dev. MIT licence. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<!-- Change these four lines. Search engines and shared links read them, and they can't read content.js. -->
+<title>Tilda Marrow, writer</title>
+<meta name="description" content="Stories, poems and reporting by Tilda Marrow, about places after dark.">
+<meta property="og:title" content="Tilda Marrow, writer">
+<meta property="og:description" content="Stories, poems and reporting about places after dark.">
+
+<!-- For a picture on shared links, put your site's full address here and remove the arrows around the line. -->
+<!-- <meta property="og:image" content="https://yoursite.com/images/preview.jpg"> -->
+
+<meta name="theme-color" content="#EE9DB6">
+<link rel="icon" href="images/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/caprasimo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="book" aria-hidden="true"></canvas>
+<header id="top"><button id="home"></button><button id="menu-button" aria-haspopup="true" aria-expanded="false" aria-controls="menu">Menu</button></header>
+<div id="menu" hidden></div>
+<main id="caption">
+  <h1 id="title"></h1><p id="kind"></p>
+  <div id="ways"><button id="read" class="button main"></button><button id="pull" class="button" aria-pressed="false"></button></div>
+  <nav id="turn" aria-label="Pages"><button id="back" aria-label="Previous page"></button><span id="count"></span><button id="next" aria-label="Next page"></button></nav>
+</main>
+<section id="sheet" aria-labelledby="sheet-title" inert><button id="shut" aria-label="Close"></button><div id="scroll"><h2 id="sheet-title" tabindex="-1"></h2><p id="sheet-kind"></p><div id="sheet-words"></div></div></section>
+<div id="page" hidden></div>
+<p id="says" class="unseen" role="status"></p>
+<noscript><p class="help">This portfolio needs JavaScript. Turn it on in your browser's settings, then reload the page.</p></noscript>
+
+<script src="content.js"></script>
+<script src="lib/three.js"></script>
+<script src="lib/letters.js"></script>
+<script src="paper.js"></script>
+<script src="scenes.js"></script>
+<script src="book.js"></script>
+<script src="reader.js"></script>
+</body>
+</html>
