@@ -1,5 +1,7 @@
 # Pop-up Book: a 3D portfolio for writers
 
+**[Try it live](https://blvckmen.github.io/popup-portfolio/)**, on a phone or a computer.
+
 A free portfolio website that opens like a pop-up book. Each piece of writing has its own page, and a paper scene unfolds from it as the page turns.
 
 ![An open pop-up book: a paper street at night, with a lit bakery and a black cat](images/preview.jpg)
