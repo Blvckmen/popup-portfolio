@@ -37,6 +37,13 @@
   }
   const link = i => all[i] ? '#' + all[i].id : '', turn = d => { const i = at + d; if (i >= 0 && i < all.length) go(link(i)); };
   addEventListener('popstate', () => { if (!plain) show(); }); $('home').onclick = () => plain ? scrollTo(0, 0) : go(''); $('back').onclick = () => turn(-1); $('next').onclick = () => turn(1); $('shut').onclick = () => go(link(at)); $('read').onclick = () => go(at ? link(at) + '/read' : link(1)); $('pull').onclick = () => { book.pull(at, book.pulled(at) ? 0 : 1); pulls(); };
+  /* On a phone, a swipe goes on or back: sideways, or up and down, starting anywhere, however short. taken() says when a swipe on the picture already means something else */
+  function swipes(move, taken = () => false) {
+    let s = null; const scrolls = b => { for (; b && b !== document.body; b = b.parentElement) if (b.scrollHeight > b.clientHeight + 2 && /auto|scroll/.test(getComputedStyle(b).overflowY)) return true; return false; };
+    addEventListener('touchstart', e => { const t = e.touches[0]; s = e.touches.length > 1 || root.classList.contains('plain') || document.querySelector('dialog[open]') || e.target.closest('input, textarea, select, #top, #menu') ? null : { x: t.clientX, y: t.clientY, t: e.timeStamp, picture: e.target.matches('canvas'), long: scrolls(e.target) }; }, { passive: true }); addEventListener('touchcancel', () => { s = null; });
+    addEventListener('touchend', e => { const h = s; s = null; if (!h) return; const x = e.changedTouches[0].clientX - h.x, y = e.changedTouches[0].clientY - h.y, side = Math.abs(x) > Math.abs(y), far = side ? x : y; if (Math.abs(far) < 32 || (!side && h.long) || (h.picture && taken({ side, quick: e.timeStamp - h.t < 320 }))) return; move(-Math.sign(far)); });
+  }
+  swipes(d => { if (!open) turn(d); }, w => w.side);   // the pages follow your finger
   let rest = 0; addEventListener('wheel', e => { if (plain || open || e.ctrlKey || e.target.closest('#menu')) return; const d = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX, t = performance.now(); if (Math.abs(d) > 14 && t > rest) { rest = t + 850; turn(Math.sign(d)); } }, { passive: true });
   addEventListener('keydown', e => { if (plain || e.altKey || e.ctrlKey || e.metaKey) return; if (e.key === 'Escape') { if (!$('menu').hidden) { menu(false); $('menu-button').focus(); } else if (open) go(link(at)); } else if (e.target.closest('#menu')) return; else if (e.key === 'ArrowRight') turn(1); else if (e.key === 'ArrowLeft') turn(-1); });
 

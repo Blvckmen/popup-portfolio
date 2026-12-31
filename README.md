@@ -11,6 +11,7 @@ A free portfolio website that opens like a pop-up book. Each piece of writing ha
 - **Pull the tabs.** Each scene does something: a lighthouse lights up, a street wakes, an owl comes out of its tree.
 - **Made for reading.** The words open on a plain, comfortable sheet beside the scene. Poems keep their line breaks.
 - **One file to edit.** Your writing goes in `content.js`. You don't need to know any 3D.
+- **Made for thumbs.** A short swipe turns the page, and a tap opens the words.
 - **Everyone can use it.** It works on phones and with a keyboard, and respects reduced motion. People without 3D get the same writing on a well-made ordinary page.
 - **No build step, no tracking**, and nothing loaded from other sites.
 
