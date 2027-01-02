@@ -23,10 +23,22 @@ Tilda Marrow, the writer in the example, is made up. So are her writing, the peo
 
 1. Press **Use this template** at the top of this page, or download the ZIP.
 2. Open `content.js` in any text editor. Change the name and the words, and add your writing.
-3. In `index.html`, change the four lines near the top. Search engines and shared links read those.
+3. Change the marked lines at the top of `index.html`. Search engines and shared links read those. One of them is the picture people see when your link is shared: put your own address there, and your own picture in `images/preview.jpg`.
 4. Double-click `index.html` to see it.
 
 If the page says there's a mistake in `content.js`, undo your last change. It's nearly always a missing comma or quote.
+
+**If something's wrong,** a yellow box tells you what: a picture that can't be found, a misspelt word, or a name left over from the example. Only you see it, on your own computer. With Node installed, `node check.js` gives the same list.
+
+### Or let an AI assistant do it
+
+Open the project in any AI assistant that can edit files, and paste this. It has its own guide in `AGENTS.md`.
+
+```
+Read AGENTS.md in this project, then help me make this portfolio mine.
+Ask me for what you need, a few questions at a time. Use only what I tell you: don't invent clients, numbers, quotes or awards.
+When you've finished, run the checker and tell me what's still sample text.
+```
 
 ### Add a piece
 
@@ -80,6 +92,8 @@ The pop-up name covers most Western European letters. If yours has one it doesn'
 | File | What it does |
 | --- | --- |
 | `content.js` | Everything you write. The only file you need to edit |
+| `check.js` | Finds mistakes in `content.js` while you're editing |
+| `AGENTS.md` | A guide for AI assistants |
 | `index.html` | The page, and the text search engines read |
 | `style.css` | Words, buttons and the reading sheet |
 | `reader.js` | The controls, links and the page version |
